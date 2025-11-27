@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CheapShippingLabels.com - Best Price Shipping Labels</title>
+  <style>
+    body {font-family: 'Segoe UI', sans-serif;background: #f4f7fa;margin:0;padding:20px;color:#333;}
+    .container {max-width:1000px;margin:0 auto;background:white;padding:30px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.1);}
+    h1 {text-align:center;color:#1d4ed8;margin-top:0;}
+    .subtitle {text-align:center;color:#64748b;margin-bottom:30px;}
+    .form-grid {display:grid;grid-template-columns:1fr 1fr;gap:25px;}
+    @media (max-width:768px) {.form-grid {grid-template-columns:1fr;}}
+    .section {background:#f8fafc;padding:25px;border-radius:10px;border:1px solid #e2e8f0;}
+    h2 {margin-top:0;color:#1e40af;font-size:1.4em;border-bottom:2px solid #dbeafe;padding-bottom:8px;}
+    label {display:block;margin:14px 0 6px;font-weight:600;color:#374151;}
+    input, select, textarea {
+      width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:1em;box-sizing:border-box;
+    }
+    textarea {height:70px;resize:vertical;}
+    .row {display:grid;grid-template-columns:2fr 1fr;gap:12px;}
+    .price-box {
+      margin:30px 0;padding:25px;background:linear-gradient(135deg,#dbeafe,#bfdbfe);border-radius:12px;
+      text-align:center;font-size:1.8em;font-weight:bold;color:#1e40af;border:3px solid #93c5fd;
+    }
+    button {
+      background:#1d4ed8;background:#2563eb;color:white;padding:18px;font-size:1.3em;border:none;border-radius:10px;
+      cursor:pointer;width:100%;font-weight:bold;transition:0.3s;
+    }
+    button:hover {background:#1d4ed8;transform:translateY(-2px);}
+    .ddp {accent-color:#2563eb;width:22px;height:22px;}
+    .highlight {color:#dc2626;font-weight:bold;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CheapShippingLabels.com</h1>
+    <p class="subtitle">Instant shipping labels at the lowest prices – starting at just $12.99!</p>
+
+    <div class="form-grid">
+      <!-- FROM -->
+      <div class="section">
+        <h2>Shipper (From)</h2>
+        <label>Name *</label>
+        <input type="text" id="from_name" value="John Doe" required>
+        <label>Company (optional)</label>
+        <input type="text" id="from_company">
+        <label>Address Line 1 *</label>
+        <input type="text" id="from_address" value="123 Main St" required>
+        <label>Address Line 2 (Apt, Suite, etc.)</label>
+        <input type="text" id="from_address2" placeholder="Apartment 4B">
+        <label>City *</label>
+        <input type="text" id="from_city" value="Los Angeles" required>
+        <div class="row">
+          <div><label>State/Province *</label><input type="text" id="from_state" value="CA" required></div>
+          <div><label>ZIP/Postal Code *</label><input type="text" id="from_zip" value="90001" required></div>
+        </div>
+        <label>Country *</label>
+        <select id="from_country" required></select>
+      </div>
+
+      <!-- TO -->
+      <div class="section">
+        <h2>Receiver (To)</h2>
+        <label>Name *</label>
+        <input type="text" id="to_name" placeholder="Jane Smith" required>
+        <label>Company (optional)</label>
+        <input type="text" id="to_company">
+        <label>Address Line 1 *</label>
+        <input type="text" id="to_address" placeholder="456 Broadway" required>
+        <label>Address Line 2 (Apt, Suite, etc.)</label>
+        <input type="text" id="to_address2" placeholder="Floor 12">
+        <label>City *</label>
+        <input type="text" id="to_city" placeholder="New York" required>
+        <div class="row">
+          <div><label>State/Province</label><input type="text" id="to_state" placeholder="NY"></div>
+          <div><label>ZIP/Postal Code *</label><input type="text" id="to_zip" placeholder="10001" required></div>
+        </div>
+        <label>Country *</label>
+        <select id="to_country" required></select>
+      </div>
+    </div>
+
+    <!-- Package & Customs -->
+    <div class="section" style="margin-top:25px;">
+      <h2>Package & Customs Info</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+        <div><label>Weight (lbs) *</label><input type="number" id="weight" value="3" min="0.1" step="0.1" required></div>
+        <div><label>Length (in)</label><input type="number" id="length" value="12" min="1"></div>
+        <div><label>Width (in)</label><input type="number" id="width" value="10" min="1"></div>
+        <div><label>Height (in)</label><input type="number" id="height" value="8" min="1"></div>
+      </div>
+
+      <label style="margin-top:20px;">Description of Contents (for customs) *</label>
+      <textarea id="description" placeholder="e.g. 2 cotton t-shirts, 1 phone case, gift" required></textarea>
+
+      <div class="row" style="margin-top:15px;">
+        <div><label>Total Value of Contents (USD) *</label><input type="number" id="value" value="85.00" min="0.01" step="0.01" required></div>
+        <div></div>
+      </div>
+
+      <label style="margin-top:25px;display:flex;align-items:center;">
+        <input type="checkbox" id="ddp" class="ddp">
+        <span style="margin-left:12px;font-weight:600;">
+          Prepay Duties & Taxes (DDP) – <span class="highlight">+5% of declared value</span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Final Price -->
+    <div class="price-box">
+      Total Price: $<span id="price">12.99</span>
+      <div style="font-size:0.6em;margin-top:8px;color:#1e40af;">
+        Includes label, tracking, insurance<br>
+        <span id="breakdown"></span>
+      </div>
+    </div>
+
+    <button onclick="buyLabel()">
+      Buy & Print Label Instantly – Only $<span id="price2">12.99</span>
+    </button>
+
+    <p style="text-align:center;margin-top:15px;color:#64748b;">
+      Instant PDF label • Works with USPS, UPS, FedEx, DHL • Money-back guarantee
+    </p>
+  </div>
+
+  <script>
+    // Full country list (Europe + major countries)
+    const countries = [
+      "United States","Canada","United Kingdom","Australia","Japan","Albania","Andorra","Armenia","Austria",
+      "Azerbaijan","Belarus","Belgium","Bosnia and Herzegovina","Bulgaria","Croatia","Cyprus","Czech Republic",
+      "Denmark","Estonia","Finland","France","Georgia","Germany","Greece","Hungary","Iceland","Ireland","Italy",
+      "Kosovo","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Moldova","Monaco","Montenegro",
+      "Netherlands","North Macedonia","Norway","Poland","Portugal","Romania","Russia","San Marino","Serbia",
+      "Slovakia","Slovenia","Spain","Sweden","Switzerland","Turkey","Ukraine","Vatican City"
+    ];
+    countries.sort();
+
+    // Populate dropdowns
+    ['from_country', 'to_country'].forEach(id => {
+      const select = document.getElementById(id);
+      countries.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        if (c === "United States") opt.selected = true;
+        select.appendChild(opt);
+      });
+    });
+
+    // NEW PRICING LOGIC
+    function calculatePrice() {
+      const weight = parseFloat(document.getElementById('weight').value) || 0;
+      const value = parseFloat(document.getElementById('value').value) || 0;
+      const ddp = document.getElementById('ddp').checked;
+
+      // Base price: $12.99 for first 5 lbs
+      let shippingCost = 12.99;
+      if (weight > 5) {
+        shippingCost += (weight - 5) * 1.59;
+      }
+
+      const duties = ddp ? value * 0.05 : 0;
+
+      const total = Math.round((shippingCost + duties) * 100) / 100;
+
+      // Update display
+      document.getElementById('price').textContent = total.toFixed(2);
+      document.getElementById('price2').textContent = total.toFixed(2);
+
+      // Breakdown
+      let breakdown = `Shipping: $${shippingCost.toFixed(2)}`;
+      if (ddp && duties > 0) breakdown += ` + Duties & Taxes: $${duties.toFixed(2)} (5%)`;
+      document.getElementById('breakdown').textContent = breakdown;
+    }
+
+    // Recalculate on any change
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', calculatePrice);
+      el.addEventListener('change', calculatePrice);
+    });
+    });
+
+    calculatePrice(); // initial
+
+    function buyLabel() {
+      const price = document.getElementById('price').textContent;
+      if (confirm(`Confirm purchase: $${price}\n\nLabel will be emailed instantly as PDF.`)) {
+        alert("SUCCESS! Your shipping label has been purchased and sent to your email.\n\n(Real site: call Stripe + Shippo/Easyship API here)");
+      }
+    }
+  </script>
+</body>
+</html>
